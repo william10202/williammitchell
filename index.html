@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <!-- 스마트폰 화면에서도 예쁘게 보이도록 맞춰주는 마법의 코드예요 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>나의 소개 페이지</title>
+    
+    <!-- 구글에서 제공하는 부드럽고 다정한 느낌의 '고운 돋움' 글꼴을 가져옵니다 -->
+    <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap" rel="stylesheet">
+    
+    <style>
+        /* [1] 웹페이지 전체의 바탕을 꾸며주는 곳이에요 */
+        body {
+            /* 밤하늘이나 심해 같은 고급스러운 짙은 남색 그라데이션 배경을 만들어요 */
+            background: linear-gradient(135deg, #1A1A2E, #16213E, #0F3460);
+            color: #FFFFFF; /* 기본 글씨 색상은 깔끔한 하얀색으로 해요 */
+            font-family: 'Gowun Dodum', sans-serif; /* 아까 가져온 다정한 글꼴을 적용해요 */
+            margin: 0;
+            padding: 50px 20px;
+            
+            /* 내용들을 화면 정중앙에 예쁘게 모아주기 위한 설정이에요 */
+            display: flex;
+            justify-content: center; 
+        }
+
+        /* [2] 내 이야기들이 들어갈 반투명한 유리 상자 모양을 만들어요 */
+        .profile-box {
+            background: rgba(255, 255, 255, 0.1); /* 하얀색 물감을 살짝 푼 것처럼 투명하게 만들어요 */
+            backdrop-filter: blur(10px); /* 상자 뒤쪽 배경을 흐리게 해서 고급스러운 유리 느낌을 내요 */
+            border-radius: 20px; /* 상자의 모서리를 둥글게 깎아줘요 */
+            padding: 40px; /* 상자 안쪽 글씨와 테두리 사이의 간격을 넓혀줘요 */
+            max-width: 600px; /* 상자가 너무 넓어지지 않게 크기를 제한해요 */
+            width: 100%;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3); /* 상자 아래에 은은한 그림자를 깔아줘요 */
+        }
+
+        /* [3] 제일 위에 있는 큰 제목을 꾸며요 */
+        h1 {
+            text-align: center; /* 글씨를 가운데로 보냅니다 */
+            color: #FFD700; /* 고급스러운 반짝반짝 금색으로 칠해줘요 */
+            margin-bottom: 10px;
+        }
+
+        /* [4] 제목 바로 밑에 있는 짧은 인사말을 꾸며요 */
+        .subtitle {
+            text-align: center;
+            font-size: 18px;
+            margin-bottom: 30px;
+            color: #E0E0E0; /* 하얀색보다 살짝 어두운 회색으로 눈을 편안하게 해줘요 */
+        }
+
+        /* [5] 나의 특징 하나하나를 담는 작은 카드 상자들이에요 */
+        .trait-card {
+            background: rgba(0, 0, 0, 0.2); /* 유리 상자 안에 약간 더 어두운 투명 상자를 넣어요 */
+            border-radius: 15px; /* 작은 상자도 모서리를 둥글게! */
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 5px solid #FFD700; /* 카드 왼쪽에 금색 띠장식을 붙여서 깔끔하게 보이게 해요 */
+        }
+
+        /* [6] 작은 카드 상자 안의 소제목을 꾸며요 */
+        .trait-card h3 {
+            margin-top: 0;
+            color: #FFD700;
+        }
+
+        /* [7] 작은 카드 상자 안의 긴 설명 글을 꾸며요 */
+        .trait-card p {
+            margin: 0;
+            line-height: 1.6; /* 줄과 줄 사이의 간격을 넓혀서 읽기 편하게 만들어요 */
+        }
+
+        /* [8] 첫 번째 이미지 (1.jpg) - 맨 위쪽 비어있는 공간에 들어갈 프로필 사진 모양 */
+        .img-1 {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%; /* 완전 동그랗게 깎아줘요 */
+            object-fit: cover; /* 사진 비율이 찌그러지지 않게 꽉 채워줘요 */
+            border: 4px solid #FFD700; /* 예쁜 금색 테두리를 둘러줘요 */
+            margin: 0 auto 20px auto; /* 화면 가운데로 위치시키고, 아래쪽 글씨와 20px 띄워요 */
+            display: block;
+        }
+
+        /* [9] 두 번째 이미지 (2.jpg) - 게임/TV 소개글 아래 비어있는 공간 */
+        .img-2 {
+            width: 100%; /* 카드의 가로 너비에 딱 맞게 채워요 */
+            height: 180px;
+            border-radius: 10px; /* 모서리를 살짝 둥글게 */
+            object-fit: cover;
+            margin-top: 15px; /* 위쪽 글씨와 15px 만큼 떨어지게 위치를 지정해요 */
+        }
+
+        /* [10] 세 번째 이미지 (3.jpg) - 여행 소개글 아래 비어있는 공간 */
+        .img-3 {
+            width: 100%; /* 카드의 가로 너비에 딱 맞게 채워요 */
+            height: 180px;
+            border-radius: 10px; /* 모서리를 살짝 둥글게 */
+            object-fit: cover;
+            margin-top: 15px; /* 위쪽 글씨와 15px 만큼 떨어지게 위치를 지정해요 */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 여기서부터 진짜 눈에 보이는 내용들이 시작됩니다! -->
+    <!-- 전체 내용을 감싸는 가장 큰 투명 유리 상자 -->
+    <div class="profile-box">
+
+        <!-- [추가된 부분] 1. 첫 번째 이미지 (제일 위쪽 비어있는 공간에 넣어요) -->
+        <img src="images/1.jpg" alt="내 사진" class="img-1">
+
+        <!-- 1. 제목과 한 줄 소개 -->
+        <h1>안녕하세요, 저를 소개합니다!</h1>
+        <p class="subtitle">매일매일 행복하고 평화로운 사람이에요 😊</p>
+
+        <!-- 2. 나의 첫 번째 특징 -->
+        <div class="trait-card">
+            <h3>✨ 긍정적인 평화주의자</h3>
+            <p>저는 매일 소소한 행복을 느끼고, 화를 잘 내지 않는 긍정적인 사람입니다. 저와 함께 있으면 마음이 편안해지실 거예요.</p>
+        </div>
+
+        <!-- 3. 나의 두 번째 특징 -->
+        <div class="trait-card">
+            <h3>🎮 즐거운 나의 집</h3>
+            <p>비디오 게임과 보드게임을 정말 좋아해요! 거실에 편하게 앉아 재미있는 TV 방송이나 영화를 보는 것이 저만의 큰 행복이랍니다.</p>
+            <!-- [추가된 부분] 2. 두 번째 이미지 (글씨 아래 비어있는 공간에 넣어요) -->
+            <img src="images/2.jpg" alt="게임과 집" class="img-2">
+        </div>
+
+        <!-- 4. 나의 세 번째 특징 -->
+        <div class="trait-card">
+            <h3>🛏️ 자유롭고 달콤한 휴식</h3>
+            <p>열심히 놀다가도 졸음이 오면 참지 않아요. 언제든 푹신한 제 침대로 가서 달콤한 잠을 청합니다. 충분한 휴식이 제 에너지의 비결이에요!</p>
+        </div>
+
+        <!-- 5. 나의 네 번째 특징 -->
+        <div class="trait-card">
+            <h3>✈️ 문화를 존중하는 여행자</h3>
+            <p>처음으로 가보고 싶은 나라가 생기면 무작정 떠나지 않아요. 그 나라의 문화와 언어를 조금이라도 꼭 미리 배우고 가는 멋진 습관이 있답니다.</p>
+            <!-- [추가된 부분] 3. 세 번째 이미지 (글씨 아래 비어있는 공간에 넣어요) -->
+            <!-- 참고: 말씀해주신 '3jpg'는 컴퓨터가 잘 읽을 수 있게 '3.jpg'로 수정해서 넣었어요! -->
+            <img src="images/3.jpg" alt="여행" class="img-3">
+        </div>
+
+    </div>
+
+</body>
+</html>
